@@ -22,7 +22,7 @@
 也可以起一个本地服务器：
 
 ```bash
-cd D:/work2/neo4jlike
+cd neo4jlike
 python -m http.server 8765
 # 打开 http://127.0.0.1:8765/index.html
 ```
