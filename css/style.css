@@ -122,6 +122,33 @@ main {
 }
 .drop-hint { font-size: 12px; color: var(--text-faint); margin-top: 4px; }
 
+/* ---------- 元信息小卡片 ---------- */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+.meta-grid:empty { display: none; }
+
+.meta-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.meta-item .k { font-size: 11px; color: var(--text-faint); letter-spacing: .3px; }
+.meta-item .v {
+  font-size: 13px;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ---------- 通用 ---------- */
 .hidden { display: none !important; }
 

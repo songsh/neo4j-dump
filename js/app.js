@@ -24,6 +24,7 @@
     el.dropZone = $('#dropZone');
     el.fileInput = $('#fileInput');
     el.status = $('#status');
+    el.meta = $('#meta');
     el.controls = $('#controls');
     el.labelSel = $('#labelSel');
     el.propSel = $('#propSel');
@@ -125,6 +126,7 @@
         rawBytes: dump.raw.length
       };
 
+      renderMeta();
       fillLabels();
       el.controls.classList.remove('disabled');
       showOverlay(false);
@@ -134,8 +136,28 @@
       showOverlay(false);
       setStatus('解析失败：' + e.message, false, true);
       console.error(e);
+      el.meta.innerHTML = '';
       el.controls.classList.add('disabled');
     }
+  }
+
+  /** 展示文件与解析统计的小卡片。 */
+  function renderMeta() {
+    var m = state.meta, idx = state.index;
+    var items = [
+      ['文件', m.fileName],
+      ['大小', formatBytes(m.fileSize) + '（解压后 ' + formatBytes(m.rawBytes) + '）'],
+      ['格式', m.format],
+      ['页大小', idx.stats.pageSize + ' 字节'],
+      ['节点', idx.totalNodes],
+      ['关系', idx.relCount],
+      ['标签', idx.labels.length],
+      ['store 文件', m.storeFiles + ' 个']
+    ];
+    el.meta.innerHTML = items.map(function (it) {
+      return '<div class="meta-item"><span class="k">' + escapeHtml(it[0]) +
+        '</span><span class="v">' + escapeHtml(it[1]) + '</span></div>';
+    }).join('');
   }
 
   /* ---------- 下拉框 ---------- */
