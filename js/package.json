@@ -1,0 +1,21 @@
+{
+  "name": "neo4j-dump-parser",
+  "version": "1.0.0",
+  "description": "Parse Neo4j 4.x/5.x .dump files (DZV1/DGV1) in pure JavaScript — no Neo4j instance required",
+  "main": "index.js",
+  "bin": {
+    "neo4j-dump-parser": "cli.js"
+  },
+  "scripts": {
+    "inspect": "node cli.js inspect",
+    "sample": "node cli.js sample",
+    "parse": "node cli.js parse"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "optionalDependencies": {
+    "fzstd": "^0.1.1"
+  },
+  "license": "MIT"
+}

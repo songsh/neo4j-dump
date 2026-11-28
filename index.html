@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo4j dump 查询</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">N4J</span>
+    <div>
+      <h1>Neo4j dump 查询</h1>
+      <p class="sub">纯浏览器解析 .dump，无需 Neo4j 实例</p>
+    </div>
+  </div>
+  <div id="status" class="status">等待上传 dump 文件</div>
+</header>
+
+<main>
+  <section id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="上传 dump 文件">
+    <div class="drop-icon">⬆</div>
+    <div class="drop-title">点击选择或拖拽 <code>.dump</code> 文件到此处</div>
+    <div class="drop-hint">支持 Neo4j 4.x / 5.x（DZV1 / DGV1），文件仅在本地解析，不会上传</div>
+    <input id="fileInput" type="file" accept=".dump,.tar,.zst,application/octet-stream" hidden>
+  </section>
+
+  <section id="controls" class="controls disabled">
+    <div class="field">
+      <label for="labelSel">类（Label）</label>
+      <select id="labelSel"></select>
+    </div>
+    <div class="field">
+      <label for="propSel">属性</label>
+      <select id="propSel"></select>
+      <div id="propHint" class="field-hint"></div>
+    </div>
+    <div class="field grow">
+      <label for="queryInput">查询文本</label>
+      <div class="input-row">
+        <input id="queryInput" type="text" placeholder="输入关键词，匹配所选属性的值（不区分大小写）" autocomplete="off">
+        <button id="clearBtn" type="button" class="btn">重置</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="result">
+    <div class="result-head">
+      <div id="resultInfo" class="result-info">尚未加载数据</div>
+      <div class="view-tabs" role="tablist">
+        <button id="neighborBtn" class="btn btn-sm" type="button">显示关联节点</button>
+        <button id="tabGraph" class="tab active" data-view="graph" role="tab">图视图</button>
+        <button id="tabTable" class="tab" data-view="table" role="tab">表格</button>
+      </div>
+    </div>
+
+    <div id="chartWrap" class="chart-wrap">
+      <div id="chart"></div>
+      <div id="chartEmpty" class="chart-empty hidden">暂无数据</div>
+      <div id="chartNotice" class="chart-notice hidden">
+        <span id="noticeText"></span>
+        <button id="noticeBack" class="notice-back hidden" type="button">返回全图</button>
+      </div>
+    </div>
+
+    <div id="tableWrap" class="table-wrap hidden">
+      <div class="empty">上传 dump 后，这里会显示节点数据。</div>
+    </div>
+
+    <div id="pager" class="pager"></div>
+  </section>
+</main>
+
+<div id="overlay" class="overlay hidden">
+  <div class="spinner"></div>
+  <div id="overlayText">处理中…</div>
+</div>
+
+<script src="vendor/fzstd.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/n4j-format.js"></script>
+<script src="js/n4j-reader.js"></script>
+<script src="js/n4j-decoder.js"></script>
+<script src="js/n4j-parser.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
